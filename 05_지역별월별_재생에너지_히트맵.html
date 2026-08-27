@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지역×월 재생에너지 발전량 히트맵</title>
+<script src="https://cdn.jsdelivr.net/npm/@antv/g2plot@2.4.31/dist/g2plot.min.js"></script>
+<style>
+  :root {
+    --surface-1:      #fcfcfb;
+    --page-plane:     #f9f9f7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --border:         rgba(11, 11, 11, 0.10);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--page-plane);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap {
+    max-width: 1100px;
+    margin: 32px auto;
+    padding: 24px 28px 28px;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 0 0 4px;
+    color: var(--text-primary);
+  }
+  p.desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0 0 20px;
+  }
+  #container {
+    width: 100%;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>지역 × 월 재생에너지 평균 발전량 히트맵</h1>
+    <p class="desc">색이 짙을수록 평균 발전량(avg_generation, 단위: MWh)이 높은 지역·월입니다. 각 셀에 값이 라벨로 표시됩니다.</p>
+    <div id="container"></div>
+  </div>
+
+<script>
+const rawData = [
+  { region: '서울', month: '1', avg_generation: 45.8 },
+  { region: '서울', month: '2', avg_generation: 55.5 },
+  { region: '서울', month: '3', avg_generation: 52.1 },
+  { region: '서울', month: '4', avg_generation: 65.8 },
+  { region: '서울', month: '5', avg_generation: 60.1 },
+  { region: '서울', month: '6', avg_generation: 70.6 },
+  { region: '서울', month: '7', avg_generation: 67.2 },
+  { region: '서울', month: '8', avg_generation: 56.1 },
+  { region: '서울', month: '9', avg_generation: 51.9 },
+  { region: '서울', month: '10', avg_generation: 47.1 },
+  { region: '서울', month: '11', avg_generation: 45.8 },
+  { region: '서울', month: '12', avg_generation: 48.8 },
+  { region: '경기', month: '1', avg_generation: 82.5 },
+  { region: '경기', month: '2', avg_generation: 90.5 },
+  { region: '경기', month: '3', avg_generation: 88.3 },
+  { region: '경기', month: '4', avg_generation: 97.6 },
+  { region: '경기', month: '5', avg_generation: 117.7 },
+  { region: '경기', month: '6', avg_generation: 124.1 },
+  { region: '경기', month: '7', avg_generation: 110.7 },
+  { region: '경기', month: '8', avg_generation: 100.3 },
+  { region: '경기', month: '9', avg_generation: 94.8 },
+  { region: '경기', month: '10', avg_generation: 87.9 },
+  { region: '경기', month: '11', avg_generation: 84.8 },
+  { region: '경기', month: '12', avg_generation: 78.5 },
+  { region: '인천', month: '1', avg_generation: 94.9 },
+  { region: '인천', month: '2', avg_generation: 90.4 },
+  { region: '인천', month: '3', avg_generation: 90.8 },
+  { region: '인천', month: '4', avg_generation: 95.9 },
+  { region: '인천', month: '5', avg_generation: 102.4 },
+  { region: '인천', month: '6', avg_generation: 108.6 },
+  { region: '인천', month: '7', avg_generation: 107.5 },
+  { region: '인천', month: '8', avg_generation: 89.7 },
+  { region: '인천', month: '9', avg_generation: 82.0 },
+  { region: '인천', month: '10', avg_generation: 93.4 },
+  { region: '인천', month: '11', avg_generation: 80.3 },
+  { region: '인천', month: '12', avg_generation: 90.7 },
+  { region: '부산', month: '1', avg_generation: 87.2 },
+  { region: '부산', month: '2', avg_generation: 88.6 },
+  { region: '부산', month: '3', avg_generation: 87.7 },
+  { region: '부산', month: '4', avg_generation: 101.0 },
+  { region: '부산', month: '5', avg_generation: 105.3 },
+  { region: '부산', month: '6', avg_generation: 97.5 },
+  { region: '부산', month: '7', avg_generation: 94.6 },
+  { region: '부산', month: '8', avg_generation: 96.4 },
+  { region: '부산', month: '9', avg_generation: 87.6 },
+  { region: '부산', month: '10', avg_generation: 89.2 },
+  { region: '부산', month: '11', avg_generation: 75.6 },
+  { region: '부산', month: '12', avg_generation: 89.7 },
+  { region: '대구', month: '1', avg_generation: 62.4 },
+  { region: '대구', month: '2', avg_generation: 66.5 },
+  { region: '대구', month: '3', avg_generation: 72.2 },
+  { region: '대구', month: '4', avg_generation: 94.3 },
+  { region: '대구', month: '5', avg_generation: 86.8 },
+  { region: '대구', month: '6', avg_generation: 107.1 },
+  { region: '대구', month: '7', avg_generation: 97.8 },
+  { region: '대구', month: '8', avg_generation: 94.4 },
+  { region: '대구', month: '9', avg_generation: 86.1 },
+  { region: '대구', month: '10', avg_generation: 70.6 },
+  { region: '대구', month: '11', avg_generation: 70.9 },
+  { region: '대구', month: '12', avg_generation: 69.6 },
+  { region: '광주', month: '1', avg_generation: 60.7 },
+  { region: '광주', month: '2', avg_generation: 71.9 },
+  { region: '광주', month: '3', avg_generation: 78.4 },
+  { region: '광주', month: '4', avg_generation: 83.1 },
+  { region: '광주', month: '5', avg_generation: 84.7 },
+  { region: '광주', month: '6', avg_generation: 87.7 },
+  { region: '광주', month: '7', avg_generation: 84.3 },
+  { region: '광주', month: '8', avg_generation: 81.4 },
+  { region: '광주', month: '9', avg_generation: 83.0 },
+  { region: '광주', month: '10', avg_generation: 66.5 },
+  { region: '광주', month: '11', avg_generation: 65.1 },
+  { region: '광주', month: '12', avg_generation: 58.6 },
+  { region: '대전', month: '1', avg_generation: 60.4 },
+  { region: '대전', month: '2', avg_generation: 60.0 },
+  { region: '대전', month: '3', avg_generation: 75.6 },
+  { region: '대전', month: '4', avg_generation: 80.7 },
+  { region: '대전', month: '5', avg_generation: 80.4 },
+  { region: '대전', month: '6', avg_generation: 85.2 },
+  { region: '대전', month: '7', avg_generation: 89.4 },
+  { region: '대전', month: '8', avg_generation: 71.4 },
+  { region: '대전', month: '9', avg_generation: 78.4 },
+  { region: '대전', month: '10', avg_generation: 65.4 },
+  { region: '대전', month: '11', avg_generation: 65.4 },
+  { region: '대전', month: '12', avg_generation: 63.5 },
+  { region: '울산', month: '1', avg_generation: 80.2 },
+  { region: '울산', month: '2', avg_generation: 97.4 },
+  { region: '울산', month: '3', avg_generation: 101.5 },
+  { region: '울산', month: '4', avg_generation: 91.8 },
+  { region: '울산', month: '5', avg_generation: 112.2 },
+  { region: '울산', month: '6', avg_generation: 105.5 },
+  { region: '울산', month: '7', avg_generation: 93.4 },
+  { region: '울산', month: '8', avg_generation: 88.6 },
+  { region: '울산', month: '9', avg_generation: 92.1 },
+  { region: '울산', month: '10', avg_generation: 79.3 },
+  { region: '울산', month: '11', avg_generation: 79.2 },
+  { region: '울산', month: '12', avg_generation: 92.9 },
+  { region: '세종', month: '1', avg_generation: 63.8 },
+  { region: '세종', month: '2', avg_generation: 66.9 },
+  { region: '세종', month: '3', avg_generation: 67.6 },
+  { region: '세종', month: '4', avg_generation: 73.8 },
+  { region: '세종', month: '5', avg_generation: 82.1 },
+  { region: '세종', month: '6', avg_generation: 89.1 },
+  { region: '세종', month: '7', avg_generation: 74.9 },
+  { region: '세종', month: '8', avg_generation: 71.4 },
+  { region: '세종', month: '9', avg_generation: 77.6 },
+  { region: '세종', month: '10', avg_generation: 69.9 },
+  { region: '세종', month: '11', avg_generation: 63.4 },
+  { region: '세종', month: '12', avg_generation: 59.2 },
+  { region: '강원', month: '1', avg_generation: 112.4 },
+  { region: '강원', month: '2', avg_generation: 114.8 },
+  { region: '강원', month: '3', avg_generation: 137.6 },
+  { region: '강원', month: '4', avg_generation: 124.8 },
+  { region: '강원', month: '5', avg_generation: 131.2 },
+  { region: '강원', month: '6', avg_generation: 121.9 },
+  { region: '강원', month: '7', avg_generation: 124.5 },
+  { region: '강원', month: '8', avg_generation: 108.2 },
+  { region: '강원', month: '9', avg_generation: 112.4 },
+  { region: '강원', month: '10', avg_generation: 109.5 },
+  { region: '강원', month: '11', avg_generation: 108.0 },
+  { region: '강원', month: '12', avg_generation: 119.3 },
+  { region: '충북', month: '1', avg_generation: 69.1 },
+  { region: '충북', month: '2', avg_generation: 75.1 },
+  { region: '충북', month: '3', avg_generation: 86.4 },
+  { region: '충북', month: '4', avg_generation: 88.3 },
+  { region: '충북', month: '5', avg_generation: 100.6 },
+  { region: '충북', month: '6', avg_generation: 103.3 },
+  { region: '충북', month: '7', avg_generation: 111.1 },
+  { region: '충북', month: '8', avg_generation: 89.7 },
+  { region: '충북', month: '9', avg_generation: 85.3 },
+  { region: '충북', month: '10', avg_generation: 85.4 },
+  { region: '충북', month: '11', avg_generation: 67.9 },
+  { region: '충북', month: '12', avg_generation: 62.3 },
+  { region: '충남', month: '1', avg_generation: 97.6 },
+  { region: '충남', month: '2', avg_generation: 91.0 },
+  { region: '충남', month: '3', avg_generation: 108.7 },
+  { region: '충남', month: '4', avg_generation: 129.3 },
+  { region: '충남', month: '5', avg_generation: 140.2 },
+  { region: '충남', month: '6', avg_generation: 125.0 },
+  { region: '충남', month: '7', avg_generation: 124.0 },
+  { region: '충남', month: '8', avg_generation: 123.6 },
+  { region: '충남', month: '9', avg_generation: 105.6 },
+  { region: '충남', month: '10', avg_generation: 94.2 },
+  { region: '충남', month: '11', avg_generation: 92.1 },
+  { region: '충남', month: '12', avg_generation: 82.6 },
+  { region: '전북', month: '1', avg_generation: 98.4 },
+  { region: '전북', month: '2', avg_generation: 94.9 },
+  { region: '전북', month: '3', avg_generation: 104.2 },
+  { region: '전북', month: '4', avg_generation: 124.2 },
+  { region: '전북', month: '5', avg_generation: 120.5 },
+  { region: '전북', month: '6', avg_generation: 133.8 },
+  { region: '전북', month: '7', avg_generation: 116.8 },
+  { region: '전북', month: '8', avg_generation: 118.6 },
+  { region: '전북', month: '9', avg_generation: 114.1 },
+  { region: '전북', month: '10', avg_generation: 97.7 },
+  { region: '전북', month: '11', avg_generation: 83.7 },
+  { region: '전북', month: '12', avg_generation: 93.0 },
+  { region: '전남', month: '1', avg_generation: 115.3 },
+  { region: '전남', month: '2', avg_generation: 118.6 },
+  { region: '전남', month: '3', avg_generation: 146.3 },
+  { region: '전남', month: '4', avg_generation: 153.6 },
+  { region: '전남', month: '5', avg_generation: 135.9 },
+  { region: '전남', month: '6', avg_generation: 154.6 },
+  { region: '전남', month: '7', avg_generation: 144.2 },
+  { region: '전남', month: '8', avg_generation: 127.9 },
+  { region: '전남', month: '9', avg_generation: 118.1 },
+  { region: '전남', month: '10', avg_generation: 123.2 },
+  { region: '전남', month: '11', avg_generation: 110.2 },
+  { region: '전남', month: '12', avg_generation: 116.8 },
+  { region: '경북', month: '1', avg_generation: 105.4 },
+  { region: '경북', month: '2', avg_generation: 119.5 },
+  { region: '경북', month: '3', avg_generation: 130.6 },
+  { region: '경북', month: '4', avg_generation: 136.2 },
+  { region: '경북', month: '5', avg_generation: 136.3 },
+  { region: '경북', month: '6', avg_generation: 154.4 },
+  { region: '경북', month: '7', avg_generation: 132.3 },
+  { region: '경북', month: '8', avg_generation: 130.9 },
+  { region: '경북', month: '9', avg_generation: 121.6 },
+  { region: '경북', month: '10', avg_generation: 110.3 },
+  { region: '경북', month: '11', avg_generation: 97.4 },
+  { region: '경북', month: '12', avg_generation: 100.4 },
+  { region: '경남', month: '1', avg_generation: 90.2 },
+  { region: '경남', month: '2', avg_generation: 110.1 },
+  { region: '경남', month: '3', avg_generation: 113.5 },
+  { region: '경남', month: '4', avg_generation: 112.9 },
+  { region: '경남', month: '5', avg_generation: 125.0 },
+  { region: '경남', month: '6', avg_generation: 133.8 },
+  { region: '경남', month: '7', avg_generation: 133.0 },
+  { region: '경남', month: '8', avg_generation: 106.2 },
+  { region: '경남', month: '9', avg_generation: 114.1 },
+  { region: '경남', month: '10', avg_generation: 109.4 },
+  { region: '경남', month: '11', avg_generation: 94.0 },
+  { region: '경남', month: '12', avg_generation: 102.2 },
+  { region: '제주', month: '1', avg_generation: 145.4 },
+  { region: '제주', month: '2', avg_generation: 142.6 },
+  { region: '제주', month: '3', avg_generation: 152.6 },
+  { region: '제주', month: '4', avg_generation: 139.4 },
+  { region: '제주', month: '5', avg_generation: 157.6 },
+  { region: '제주', month: '6', avg_generation: 145.7 },
+  { region: '제주', month: '7', avg_generation: 139.0 },
+  { region: '제주', month: '8', avg_generation: 142.7 },
+  { region: '제주', month: '9', avg_generation: 139.4 },
+  { region: '제주', month: '10', avg_generation: 131.8 },
+  { region: '제주', month: '11', avg_generation: 114.5 },
+  { region: '제주', month: '12', avg_generation: 131.4 }
+];
+
+const { Heatmap } = G2Plot;
+
+const heatmap = new Heatmap('container', {
+  data: rawData,
+  xField: 'month',
+  yField: 'region',
+  colorField: 'avg_generation',
+  shape: 'square',
+  meta: {
+    month: { type: 'cat' },
+    region: { type: 'cat' },
+  },
+  xAxis: {
+    title: { text: '월(month)' },
+    grid: null,
+  },
+  yAxis: {
+    title: { text: '지역(region)' },
+    grid: null,
+  },
+  color: ['#cde2fb', '#86b6ef', '#3987e5', '#1c5cab', '#0d366b'],
+  label: {
+    formatter: (datum) => datum.avg_generation.toFixed(1),
+    style: {
+      fill: '#0b0b0b',
+      fontSize: 10,
+      shadowBlur: 2,
+      shadowColor: 'rgba(255,255,255,0.8)',
+    },
+  },
+  tooltip: {
+    formatter: (datum) => ({
+      name: `${datum.region} ${datum.month}월`,
+      value: `평균 발전량 ${datum.avg_generation} MWh`,
+    }),
+  },
+  legend: {
+    position: 'right',
+    title: { text: 'avg_generation (MWh)' },
+  },
+});
+
+heatmap.render();
+</script>
+</body>
+</html>

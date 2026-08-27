@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대기질 측정 대시보드 2024</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="title-block">
+      <h1>대기질 측정 대시보드</h1>
+      <p class="subtitle">2024년 · 측정소 50곳 · 일별 PM10 / PM2.5 / O₃ / NO₂</p>
+    </div>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="테마 전환">
+      <span class="icon-light">☀︎</span><span class="icon-dark">☾</span>
+    </button>
+  </header>
+
+  <section class="filter-row" aria-label="필터">
+    <div class="filter-group">
+      <label for="stationSelect">측정소</label>
+      <select id="stationSelect"></select>
+    </div>
+
+    <div class="filter-group">
+      <label for="pollutantSelect">기준 오염물질</label>
+      <select id="pollutantSelect">
+        <option value="pm10">PM10 (미세먼지)</option>
+        <option value="pm25">PM2.5 (초미세먼지)</option>
+        <option value="o3">O₃ (오존)</option>
+        <option value="no2">NO₂ (이산화질소)</option>
+      </select>
+    </div>
+
+    <div class="filter-group presets" role="group" aria-label="기간 선택">
+      <label>기간</label>
+      <div class="preset-buttons" id="periodPresets">
+        <button type="button" class="preset-btn is-active" data-range="all">전체</button>
+        <button type="button" class="preset-btn" data-range="q1">1분기</button>
+        <button type="button" class="preset-btn" data-range="q2">2분기</button>
+        <button type="button" class="preset-btn" data-range="q3">3분기</button>
+        <button type="button" class="preset-btn" data-range="q4">4분기</button>
+      </div>
+    </div>
+
+    <div class="filter-status" id="filterStatus" aria-live="polite"></div>
+  </section>
+
+  <section class="kpi-row" id="kpiRow" aria-label="평균 지표 요약"></section>
+
+  <section class="panel-grid trend-grid" aria-label="오염물질별 추이">
+    <div class="chart-card">
+      <div class="chart-card-head">
+        <h2>PM10 추이</h2>
+        <span class="unit-tag">㎍/m³</span>
+      </div>
+      <div class="chart" id="chartPm10"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-head">
+        <h2>PM2.5 추이</h2>
+        <span class="unit-tag">㎍/m³</span>
+      </div>
+      <div class="chart" id="chartPm25"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-head">
+        <h2>O₃ 추이</h2>
+        <span class="unit-tag">ppm</span>
+      </div>
+      <div class="chart" id="chartO3"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-head">
+        <h2>NO₂ 추이</h2>
+        <span class="unit-tag">ppm</span>
+      </div>
+      <div class="chart" id="chartNo2"></div>
+    </div>
+  </section>
+
+  <section class="panel-grid split-grid" aria-label="측정소 비교 및 등급 분포">
+    <div class="chart-card">
+      <div class="chart-card-head">
+        <h2>측정소별 평균 비교</h2>
+        <span class="unit-tag" id="stationBarUnit"></span>
+      </div>
+      <div class="chart chart-tall" id="chartStationBar"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-head">
+        <h2>대기질 등급 분포</h2>
+        <span class="unit-tag">일수 기준</span>
+      </div>
+      <div class="chart chart-tall" id="chartGradeDonut"></div>
+    </div>
+  </section>
+
+  <section class="panel-grid" aria-label="일별 히트맵">
+    <div class="chart-card full-span">
+      <div class="chart-card-head">
+        <h2>일별 캘린더 히트맵</h2>
+        <span class="unit-tag" id="calendarUnit"></span>
+      </div>
+      <div class="chart chart-calendar" id="chartCalendar"></div>
+    </div>
+  </section>
+
+  <section class="table-section">
+    <button id="tableToggle" class="table-toggle" type="button" aria-expanded="false" aria-controls="tableWrap">
+      측정소별 평균 데이터 표 보기 ▾
+    </button>
+    <div id="tableWrap" class="table-wrap" hidden>
+      <table id="dataTable">
+        <thead>
+          <tr>
+            <th scope="col">측정소</th>
+            <th scope="col">평균 PM10</th>
+            <th scope="col">평균 PM2.5</th>
+            <th scope="col">평균 O₃</th>
+            <th scope="col">평균 NO₂</th>
+            <th scope="col">등급</th>
+          </tr>
+        </thead>
+        <tbody id="dataTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <p>데이터: 실습_대기질측정_2024.csv · 결측치(PM2.5 일부)는 평균/차트 계산에서 제외</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

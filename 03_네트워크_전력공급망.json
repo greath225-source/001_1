@@ -1,0 +1,381 @@
+{
+  "nodes": [
+    {
+      "id": "P1",
+      "type": "plant",
+      "name": "태양광발전소"
+    },
+    {
+      "id": "P2",
+      "type": "plant",
+      "name": "풍력발전단지"
+    },
+    {
+      "id": "P3",
+      "type": "plant",
+      "name": "수력발전소"
+    },
+    {
+      "id": "P4",
+      "type": "plant",
+      "name": "LNG복합발전"
+    },
+    {
+      "id": "SS1",
+      "type": "substation",
+      "name": "SS1 변전소"
+    },
+    {
+      "id": "SS2",
+      "type": "substation",
+      "name": "SS2 변전소"
+    },
+    {
+      "id": "SS3",
+      "type": "substation",
+      "name": "SS3 변전소"
+    },
+    {
+      "id": "SS4",
+      "type": "substation",
+      "name": "SS4 변전소"
+    },
+    {
+      "id": "SS5",
+      "type": "substation",
+      "name": "SS5 변전소"
+    },
+    {
+      "id": "SS6",
+      "type": "substation",
+      "name": "SS6 변전소"
+    },
+    {
+      "id": "D1",
+      "type": "distribution",
+      "name": "D1 배전소"
+    },
+    {
+      "id": "D2",
+      "type": "distribution",
+      "name": "D2 배전소"
+    },
+    {
+      "id": "D3",
+      "type": "distribution",
+      "name": "D3 배전소"
+    },
+    {
+      "id": "D4",
+      "type": "distribution",
+      "name": "D4 배전소"
+    },
+    {
+      "id": "D5",
+      "type": "distribution",
+      "name": "D5 배전소"
+    },
+    {
+      "id": "D6",
+      "type": "distribution",
+      "name": "D6 배전소"
+    },
+    {
+      "id": "D7",
+      "type": "distribution",
+      "name": "D7 배전소"
+    },
+    {
+      "id": "D8",
+      "type": "distribution",
+      "name": "D8 배전소"
+    },
+    {
+      "id": "D9",
+      "type": "distribution",
+      "name": "D9 배전소"
+    },
+    {
+      "id": "D10",
+      "type": "distribution",
+      "name": "D10 배전소"
+    },
+    {
+      "id": "C1",
+      "type": "consumer",
+      "name": "C1 산업수용가"
+    },
+    {
+      "id": "C2",
+      "type": "consumer",
+      "name": "C2 주거수용가"
+    },
+    {
+      "id": "C3",
+      "type": "consumer",
+      "name": "C3 공공수용가"
+    },
+    {
+      "id": "C4",
+      "type": "consumer",
+      "name": "C4 상업수용가"
+    },
+    {
+      "id": "C5",
+      "type": "consumer",
+      "name": "C5 산업수용가"
+    },
+    {
+      "id": "C6",
+      "type": "consumer",
+      "name": "C6 주거수용가"
+    },
+    {
+      "id": "C7",
+      "type": "consumer",
+      "name": "C7 공공수용가"
+    },
+    {
+      "id": "C8",
+      "type": "consumer",
+      "name": "C8 상업수용가"
+    },
+    {
+      "id": "C9",
+      "type": "consumer",
+      "name": "C9 산업수용가"
+    },
+    {
+      "id": "C10",
+      "type": "consumer",
+      "name": "C10 주거수용가"
+    },
+    {
+      "id": "C11",
+      "type": "consumer",
+      "name": "C11 공공수용가"
+    },
+    {
+      "id": "C12",
+      "type": "consumer",
+      "name": "C12 상업수용가"
+    },
+    {
+      "id": "C13",
+      "type": "consumer",
+      "name": "C13 산업수용가"
+    },
+    {
+      "id": "C14",
+      "type": "consumer",
+      "name": "C14 주거수용가"
+    },
+    {
+      "id": "C15",
+      "type": "consumer",
+      "name": "C15 공공수용가"
+    }
+  ],
+  "edges": [
+    {
+      "source": "P1",
+      "target": "SS1",
+      "weight": 274
+    },
+    {
+      "source": "P1",
+      "target": "SS3",
+      "weight": 114
+    },
+    {
+      "source": "P2",
+      "target": "SS2",
+      "weight": 196
+    },
+    {
+      "source": "P2",
+      "target": "SS4",
+      "weight": 134
+    },
+    {
+      "source": "P3",
+      "target": "SS3",
+      "weight": 155
+    },
+    {
+      "source": "P3",
+      "target": "SS5",
+      "weight": 167
+    },
+    {
+      "source": "P4",
+      "target": "SS4",
+      "weight": 216
+    },
+    {
+      "source": "P4",
+      "target": "SS6",
+      "weight": 192
+    },
+    {
+      "source": "SS1",
+      "target": "D1",
+      "weight": 130
+    },
+    {
+      "source": "SS1",
+      "target": "D4",
+      "weight": 48
+    },
+    {
+      "source": "SS2",
+      "target": "D2",
+      "weight": 80
+    },
+    {
+      "source": "SS2",
+      "target": "D5",
+      "weight": 71
+    },
+    {
+      "source": "SS3",
+      "target": "D3",
+      "weight": 125
+    },
+    {
+      "source": "SS3",
+      "target": "D6",
+      "weight": 83
+    },
+    {
+      "source": "SS4",
+      "target": "D4",
+      "weight": 148
+    },
+    {
+      "source": "SS4",
+      "target": "D7",
+      "weight": 104
+    },
+    {
+      "source": "SS5",
+      "target": "D5",
+      "weight": 134
+    },
+    {
+      "source": "SS5",
+      "target": "D8",
+      "weight": 119
+    },
+    {
+      "source": "SS6",
+      "target": "D6",
+      "weight": 146
+    },
+    {
+      "source": "SS6",
+      "target": "D9",
+      "weight": 54
+    },
+    {
+      "source": "D1",
+      "target": "C1",
+      "weight": 36
+    },
+    {
+      "source": "D1",
+      "target": "C6",
+      "weight": 20
+    },
+    {
+      "source": "D2",
+      "target": "C2",
+      "weight": 55
+    },
+    {
+      "source": "D2",
+      "target": "C7",
+      "weight": 37
+    },
+    {
+      "source": "D3",
+      "target": "C3",
+      "weight": 48
+    },
+    {
+      "source": "D3",
+      "target": "C8",
+      "weight": 12
+    },
+    {
+      "source": "D4",
+      "target": "C4",
+      "weight": 57
+    },
+    {
+      "source": "D4",
+      "target": "C9",
+      "weight": 5
+    },
+    {
+      "source": "D5",
+      "target": "C5",
+      "weight": 28
+    },
+    {
+      "source": "D5",
+      "target": "C10",
+      "weight": 30
+    },
+    {
+      "source": "D6",
+      "target": "C6",
+      "weight": 46
+    },
+    {
+      "source": "D6",
+      "target": "C11",
+      "weight": 7
+    },
+    {
+      "source": "D7",
+      "target": "C7",
+      "weight": 33
+    },
+    {
+      "source": "D7",
+      "target": "C12",
+      "weight": 26
+    },
+    {
+      "source": "D8",
+      "target": "C8",
+      "weight": 10
+    },
+    {
+      "source": "D8",
+      "target": "C13",
+      "weight": 13
+    },
+    {
+      "source": "D9",
+      "target": "C9",
+      "weight": 42
+    },
+    {
+      "source": "D9",
+      "target": "C14",
+      "weight": 27
+    },
+    {
+      "source": "D10",
+      "target": "C10",
+      "weight": 43
+    },
+    {
+      "source": "D10",
+      "target": "C15",
+      "weight": 39
+    }
+  ]
+}
